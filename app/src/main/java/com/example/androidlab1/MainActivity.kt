@@ -26,6 +26,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        supportActionBar?.hide()
 
         wagaInput = findViewById(R.id.waga)
         wzrostInput = findViewById(R.id.wzrost)
@@ -59,7 +60,6 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Obliczenie BMI
         val wzrostM = wzrostCm / 100
         val bmi = waga / (wzrostM * wzrostM)
         val bmiRounded = String.format("%.2f", bmi).toFloat()
@@ -73,21 +73,17 @@ class MainActivity : AppCompatActivity() {
 
         wynikTextView.text = "Obliczanie..."
 
-
         Handler(Looper.getMainLooper()).postDelayed({
-
             progressBar3.visibility = View.GONE
             progressBar4.visibility = View.GONE
 
-
             val obrazekDoPokazania = when {
-                bmiRounded < 18.5 -> orangeImage  // Niedowaga - pomarańczowy
-                bmiRounded < 25 -> greenImage     // Prawidłowa waga - zielony
-                else -> redImage                  // Nadwaga - czerwony
+                bmiRounded < 18.5 -> orangeImage
+                bmiRounded < 25 -> greenImage
+                else -> redImage
             }
 
             obrazekDoPokazania.visibility = View.VISIBLE
-
 
             val kategoria = when {
                 bmiRounded < 18.5 -> "Niedowaga"
@@ -96,6 +92,8 @@ class MainActivity : AppCompatActivity() {
             }
 
             wynikTextView.text = "BMI: $bmiRounded ($kategoria)"
+
+            // ✅ NIE MA przejścia do AwesomeActivity - wynik zostaje na ekranie!
 
         }, 5000)
     }
